@@ -110,17 +110,25 @@ isElementLoaded(selector){
 
   copyToClipboard(event) {
     event.preventDefault();
-    let aux = document.createElement("input"),
-    btn = event.currentTarget;
-    aux.setAttribute("value", btn.dataset.content);
-    document.body.appendChild(aux);
-    aux.select();
-    document.execCommand("copy");
-    document.body.removeChild(aux);
-    this.toggleElementClassIf(btn, 'copied', 'code-to-copy', () => true);
-    setTimeout(() => {
-      this.toggleElementClassIf(btn, 'code-to-copy', 'copied', () => true)
-    }, 1000);
+    let btn = event.currentTarget;
+    const applyFeedback = () => {
+      this.toggleElementClassIf(btn, 'copied', 'code-to-copy', () => true);
+      setTimeout(() => {
+        this.toggleElementClassIf(btn, 'code-to-copy', 'copied', () => true);
+      }, 1000);
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(btn.dataset.content).then(applyFeedback);
+    } else {
+      let aux = document.createElement("input");
+      aux.setAttribute("value", btn.dataset.content);
+      document.body.appendChild(aux);
+      aux.select();
+      document.execCommand("copy");
+      document.body.removeChild(aux);
+      applyFeedback();
+    }
   }
 
   initiateNotifier() {

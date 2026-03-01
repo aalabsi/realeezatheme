@@ -9,6 +9,13 @@ On this page, you will find all about Salla's Theme Raed updates, including freq
 > ℹ️ Info
 >The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+# ✨ [1.309.0] (01-03-2026)
+### Enhancements
+- Fix typos in README (`+---scr` → `+---src`, `Usin` → `Using`).
+- Fix invalid Tailwind CSS class in footer (`grid-col-1` → `grid-cols-1`).
+- Remove duplicate `--color-primary` CSS variable declaration in `global.scss`.
+- Modernize `copyToClipboard` to use the Clipboard API (`navigator.clipboard.writeText`) with a legacy fallback.
+
 # 🎇 [1.308.0]( https://github.com/SallaApp/theme-raed/compare/1.307.0...1.308.0) (15-01-2026)
 ### Bug Fixes
 - Optimize Enhanced Slider when there is only one slide
