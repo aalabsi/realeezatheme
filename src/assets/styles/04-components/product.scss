@@ -1,7 +1,14 @@
   
 // Wishlist Product entry
 .product-entry {
-  @apply h-full transition-shadow duration-300 bg-white hover:shadow-default rounded-lg justify-between flex relative;
+  @apply h-full transition-all duration-300 bg-white rounded-xl justify-between flex relative;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(26, 26, 46, 0.05);
+
+  &:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-3px);
+  }
 
   &--wishlist {
     @apply justify-between p-4 flex-col sm:flex-row;

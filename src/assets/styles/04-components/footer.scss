@@ -1,25 +1,57 @@
 
 .store-footer {
-  @apply relative bg-darker text-white mt-8 sm:mt-16;
+  @apply relative mt-8 sm:mt-16;
+  background: #0f0f1a;
+  color: rgba(255,255,255,0.80);
 
   a{
     @apply transition-opacity hover:opacity-75;
   }
 
   &__inner{
-    @apply bg-dark py-8 lg:py-16 border-b border-dashed border-b-white/10;
+    @apply py-8 lg:py-16;
+    background: #1a1a2e;
+    border-bottom: 1px solid rgba(200, 169, 110, 0.2);
   }  
 
   h3{
     @apply text-lg font-bold mb-3 lg:mb-5;
+    color: #fff;
+    position: relative;
+    padding-bottom: 10px;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 28px;
+      height: 2px;
+      background: var(--color-accent, #c8a96e);
+      border-radius: 2px;
+    }
+  }
+
+  [dir="rtl"] & h3::after {
+    left: auto;
+    right: 0;
   }
 
   .social-link {
-    @apply border rounded-full w-8 h-8 justify-center flex items-center hover:opacity-75 transition duration-300 text-sm
+    @apply rounded-full w-9 h-9 justify-center flex items-center transition duration-300 text-sm;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7);
+
+    &:hover {
+      border-color: var(--color-accent, #c8a96e);
+      color: var(--color-accent, #c8a96e);
+      opacity: 1;
+    }
   }
 
   .contact-social{
-    @apply mt-5 pt-5 border-t border-white/10;
+    @apply mt-5 pt-5;
+    border-top: 1px solid rgba(255,255,255,0.08);
 
     ul {
       @apply mb-0;
@@ -27,23 +59,30 @@
   }
 
   .footer-is-light & {
-    @apply bg-gray-50 text-gray-700;
+    background: #f8f9fc;
+    color: #374151;
 
     .store-footer__inner {
-      @apply bg-gray-100 border-b-gray-200;
+      background: #f0f2f7;
+      border-bottom-color: rgba(26, 26, 46, 0.1);
+    }
+
+    h3 {
+      color: var(--color-primary);
     }
 
     .social-link {
-      @apply border-gray-300;
+      border-color: rgba(26, 26, 46, 0.2);
+      color: #374151;
     }
 
     .contact-social{
-      @apply border-gray-100;
+      border-top-color: rgba(26, 26, 46, 0.08);
     }
   }
 }
 
 
 .copyright-text p{
-  @apply text-gray-700;
+  @apply text-gray-500;
 }

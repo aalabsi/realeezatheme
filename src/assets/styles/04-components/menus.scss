@@ -57,7 +57,12 @@
     }
 
     .sub-menu {
-      @apply z-20 transition opacity-0 invisible absolute bg-white -translate-y-3 shadow-default rounded-b-md border-t border-gray-300/30;
+      @apply z-20 transition opacity-0 invisible absolute -translate-y-3;
+      background: #fff;
+      border-top: 2px solid var(--color-accent, #c8a96e);
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 12px 40px rgba(26, 26, 46, 0.12);
+      min-width: 200px;
 
       .sub-menu {
         top: -1px;

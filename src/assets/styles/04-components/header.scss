@@ -2,13 +2,16 @@
 /* Top Nav */
 .top-navbar {
   @apply flex py-2 min-h-[48px];
+  background: var(--color-primary);
+  color: rgba(255,255,255,0.82);
+  letter-spacing: 0.01em;
 
   @screen lg {
     @apply py-1.5;
   }
 
   .topnav-has-bg & {
-    @apply bg-[color:var(--topnav-bg)];
+    background: var(--topnav-bg);
   }
 
   .topnav-has-gradient & {
@@ -16,11 +19,12 @@
   }
 
   .topnav-has-text-color & {
-    @apply text-[color:var(--topnav-text-color)];
+    color: var(--topnav-text-color);
   }
 
   .s-search-input{
-    @apply bg-gray-200/50 hover:bg-gray-200/70 border-none;
+    @apply bg-white/10 hover:bg-white/20 border-none text-white;
+    &::placeholder { color: rgba(255,255,255,0.5); }
   }
 
   @media (max-width: 640px) {
@@ -54,7 +58,8 @@
 
 // contacs menu items - pages menu items
 .topnav-link-item{
-  @apply inline-block transition duration-300 px-4 rtl:last:pl-0 ltr:last:pr-0 py-px text-sm leading-none ltr:border-r rtl:border-l border-gray-200 ltr:last:border-0 rtl:last:border-0 hover:opacity-80;
+  @apply inline-block transition duration-300 px-4 rtl:last:pl-0 ltr:last:pr-0 py-px text-sm leading-none ltr:border-r rtl:border-l ltr:last:border-0 rtl:last:border-0 hover:opacity-80;
+  border-color: rgba(255,255,255,0.15);
 
   &.right-side{
     @apply rtl:first:pr-0 ltr:first:pl-0
@@ -64,16 +69,18 @@
 /* Main Nav */
 .main-nav-container {
   @apply min-h-[68px] lg:min-h-[84px];
+  border-bottom: 1px solid rgba(26, 26, 46, 0.06);
+  background: #fff;
   
   // Custom background Color
   .has-bg &,
   .has-bg & .sub-menu{
-    @apply bg-[color:var(--mainnav-bg)];
+    background: var(--mainnav-bg);
   }
 
   // Custom text color
   .has-text-color & {
-    @apply text-[color:var(--mainnav-text-color)];
+    color: var(--mainnav-text-color);
   }
 }
 
@@ -105,7 +112,10 @@
       left: 0;
       width: 100%;
       z-index: 29;
-      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+      box-shadow: var(--shadow-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.95);
       transform: translate3d(0, -100%, 0);
 
       @media (max-width: 1024px){
@@ -153,9 +163,20 @@
 // Mainnav cart icon
 .header-btn{
   @apply border-none outline-none transition-opacity hover:opacity-80;
+  transition: var(--transition-smooth);
 
   &__icon{
-    @apply text-xl w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-700;
+    @apply text-xl w-10 h-10 rounded-full border flex items-center justify-center;
+    border-color: rgba(26, 26, 46, 0.12);
+    color: var(--color-primary);
+    transition: var(--transition-smooth);
+
+    &:hover {
+      background: var(--color-primary);
+      color: #fff;
+      border-color: var(--color-primary);
+    }
+
     &.icon{
       @apply mr-[9px] rtl:ml-[9px] rtl:mr-[unset];
     }

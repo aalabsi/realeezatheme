@@ -137,14 +137,18 @@ salla-slider.photos-slider {
 // bullet pagination -------
 salla-slider{
   .swiper-pagination-bullet {
-    width: 20px;
-    border-radius: 5px;
-    background: #fff;
-    opacity: 0.3;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(26, 26, 46, 0.2);
+    opacity: 1;
+    transition: all 0.3s ease;
 
     &-active {
+      width: 24px;
+      border-radius: 4px;
+      background: var(--color-accent, #c8a96e);
       opacity: 1;
-      background-color: var(--color-primary);
     }
   }
 

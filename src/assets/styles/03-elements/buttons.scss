@@ -135,14 +135,32 @@ salla-button {
 
   &--primary {
     @apply text-primary-reverse border border-primary bg-primary;
+    transition: var(--transition-smooth);
+    letter-spacing: 0.02em;
+
+    &:hover {
+      background: var(--color-primary-d);
+      border-color: var(--color-primary-d);
+      opacity: 1;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(26, 26, 46, 0.25);
+    }
   }
 
   &--outline-primary {
     @apply border border-primary text-primary hover:bg-primary hover:text-primary-reverse;
+    transition: var(--transition-smooth);
+    letter-spacing: 0.02em;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(26, 26, 46, 0.2);
+    }
   }
 
   &--outline {
     @apply text-gray-400 bg-white hover:bg-primary hover:text-white hover:border-primary shadow-sm border border-gray-200;
+    transition: var(--transition-smooth);
 
     &.light {
       @apply bg-transparent text-white border-white;
