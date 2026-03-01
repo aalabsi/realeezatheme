@@ -6,18 +6,33 @@ $main-text-color: var(--main-text-color);
 
 :root {
   --infinte-color: #c9c9c9;
-  --main-text-color: #231f1e;
-  --main-text-color-dark: #2b2d34;
+  --main-text-color: #1a1a2e;
+  --main-text-color-dark: #16213e;
 
   /* current */
-  --color-primary: #414042;
-  --color-primary-d: #272628;
-  --color-primary-l: #676668;
-  --color-primary-reverse: #ff6767;
-  --color-text: #7c8082;
-  --bg-gray: #c6c7ce1a;
-  --color-grey: #f5f7f9;
-  --color-light-grey: #eeeeee;
+  --color-primary: #1a1a2e;
+  --color-primary-d: #0f0f1a;
+  --color-primary-l: #2d2d4e;
+  --color-primary-reverse: #c8a96e;
+  --color-text: #6b7280;
+  --bg-gray: #f8f9fc;
+  --color-grey: #f3f4f8;
+  --color-light-grey: #e8eaf0;
+
+  /* premium accent */
+  --color-accent: #c8a96e;
+  --color-accent-d: #a8864e;
+  --color-accent-l: #e8c98e;
+
+  /* premium shadows */
+  --shadow-card: 0 4px 24px rgba(26, 26, 46, 0.08);
+  --shadow-card-hover: 0 12px 40px rgba(26, 26, 46, 0.16);
+  --shadow-header: 0 2px 20px rgba(26, 26, 46, 0.10);
+
+  /* premium transitions */
+  --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
   /* font-size */
   --font-sm: 0.8685714286rem;
   /* font-family: ; */
