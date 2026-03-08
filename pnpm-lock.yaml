@@ -41,8 +41,8 @@ devDependencies:
     specifier: ^2.14.363
     version: 2.14.364(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(webpack@5.105.3)
   '@salla.sa/twilight-tailwind-theme':
-    specifier: ^2.14.363
-    version: 2.14.364
+    specifier: ^2.14.369
+    version: 2.14.369
   '@tailwindcss/forms':
     specifier: ^0.5.11
     version: 0.5.11(tailwindcss@3.4.19)
@@ -1884,6 +1884,10 @@ packages:
 
   /@salla.sa/twilight-tailwind-theme@2.14.364:
     resolution: {integrity: sha512-qj7DL00z23ETB+Azv1u/Rn0Obzs9PZUC+Q7A8ulRNiSi73kCBosiAOu3GxIF4NzAyS/5YiahRrTSPWe6+xC8xg==}
+    dev: true
+
+  /@salla.sa/twilight-tailwind-theme@2.14.369:
+    resolution: {integrity: sha512-GavXcgmK//0ccz1dEtgXS+S2AgHzWOLfRTbVGJwaPJzfeQkBIrfKF5U8VGOAX98MrLYIoTSJ8Bv8MVkFJyGJ9Q==}
     dev: true
 
   /@salla.sa/twilight@2.14.364(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(webpack@5.105.3):
