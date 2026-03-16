@@ -35,8 +35,8 @@ devDependencies:
     specifier: ^7.28.5
     version: 7.29.0(@babel/core@7.29.0)
   '@salla.sa/twilight':
-    specifier: ^2.14.363
-    version: 2.14.364(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(webpack@5.105.3)
+    specifier: ^2.14.369
+    version: 2.14.369(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(webpack@5.105.3)
   '@salla.sa/twilight-components':
     specifier: ^2.14.363
     version: 2.14.364(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(webpack@5.105.3)
@@ -1852,6 +1852,15 @@ packages:
       store: 2.0.12
     dev: true
 
+  /@salla.sa/base@2.14.369:
+    resolution: {integrity: sha512-HkYCuwyb/Td4Dc3RJgHD30eSKhcVFTf18PH3C+j7a2IAbtZ+6dl5TF5dLb/ufLodWX8DQvB2np0Nhbg51UA5FA==}
+    dependencies:
+      '@types/applepayjs': 14.0.9
+      eventemitter2: 6.4.9
+      lodash: 4.17.23
+      store: 2.0.12
+    dev: true
+
   /@salla.sa/twilight-components@2.14.364(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(webpack@5.105.3):
     resolution: {integrity: sha512-/f413GQHpXFrjvW461Lm+OlqWOsRD5C1edAtnQ7GAhOEYyexgHRWANRMDz9nWAhAqE1jJsISb/l/vsFP77mFzg==}
     dependencies:
@@ -1893,6 +1902,26 @@ packages:
     dependencies:
       '@jitsu/js': 1.10.4(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)
       '@salla.sa/base': 2.14.364
+      axios: 1.13.6
+      infinite-scroll: 4.0.1
+      jwt-decode: 4.0.0
+      lang.js: 1.1.14
+      webpack: 5.105.3(webpack-cli@5.1.4)
+      websocket: 1.0.35
+    transitivePeerDependencies:
+      - '@jitsu/protocols'
+      - '@types/dlv'
+      - debug
+      - supports-color
+    dev: true
+
+  /@salla.sa/twilight@2.14.369(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)(webpack@5.105.3):
+    resolution: {integrity: sha512-KzIwb+A4ldw2YWwmIKiDp7GKrV75DMSU8BWSZ8z/LwpMGfxDqJahiDQDwobxjmgQ6oPrtxvOKo5fnybdx7WtDg==}
+    peerDependencies:
+      webpack: ^4 || ^5
+    dependencies:
+      '@jitsu/js': 1.10.4(@jitsu/protocols@1.10.4)(@types/dlv@1.1.5)
+      '@salla.sa/base': 2.14.369
       axios: 1.13.6
       infinite-scroll: 4.0.1
       jwt-decode: 4.0.0
