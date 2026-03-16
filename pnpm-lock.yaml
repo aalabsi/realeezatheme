@@ -65,8 +65,8 @@ devDependencies:
     specifier: ^13.0.1
     version: 13.0.1(webpack@5.105.3)
   css-loader:
-    specifier: ^6.5.0
-    version: 6.11.0(webpack@5.105.3)
+    specifier: ^7.1.4
+    version: 7.1.4(webpack@5.105.3)
   css-minimizer-webpack-plugin:
     specifier: ^7.0.2
     version: 7.0.4(webpack@5.105.3)
@@ -2616,12 +2616,12 @@ packages:
       postcss-value-parser: 4.2.0
     dev: true
 
-  /css-loader@6.11.0(webpack@5.105.3):
-    resolution: {integrity: sha512-CTJ+AEQJjq5NzLga5pE39qdiSV56F8ywCIsqNIRF0r7BDgWsN25aazToqAFg7ZrtA/U016xudB3ffgweORxX7g==}
-    engines: {node: '>= 12.13.0'}
+  /css-loader@7.1.4(webpack@5.105.3):
+    resolution: {integrity: sha512-vv3J9tlOl04WjiMvHQI/9tmIrCxVrj6PFbHemBB1iihpeRbi/I4h033eoFIhwxBBqLhI0KYFS7yvynBFhIZfTw==}
+    engines: {node: '>= 18.12.0'}
     peerDependencies:
-      '@rspack/core': 0.x || 1.x
-      webpack: ^5.0.0
+      '@rspack/core': 0.x || ^1.0.0 || ^2.0.0-0
+      webpack: ^5.27.0
     peerDependenciesMeta:
       '@rspack/core':
         optional: true
