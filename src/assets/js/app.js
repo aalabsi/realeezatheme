@@ -310,3 +310,5 @@ isElementLoaded(selector){
 }
 
 salla.onReady(() => (new App).loadTheApp());
+
+// import './custom-realeza.js';

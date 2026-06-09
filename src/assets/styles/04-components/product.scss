@@ -6,8 +6,32 @@
   border: 1px solid rgba(26, 26, 46, 0.05);
 
   &:hover {
-    box-shadow: var(--shadow-card-hover);
-    transform: translateY(-3px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    transform: translateY(-5px);
+    border-color: rgba(59, 130, 246, 0.1);
+  }
+
+  // Add glassmorphism variant
+  &.glass {
+    @apply glass-card;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    &:hover {
+      @apply glass-card;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      transform: translateY(-8px);
+    }
+  }
+
+  // Add neumorphism variant
+  &.neumorph {
+    @extend .neumorph;
+    border: none;
+
+    &:hover {
+      @extend .neumorph;
+      transform: translateY(-2px);
+    }
   }
 
   &--wishlist {

@@ -113,9 +113,10 @@
       width: 100%;
       z-index: 29;
       box-shadow: var(--shadow-header);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
       transform: translate3d(0, -100%, 0);
 
       @media (max-width: 1024px){

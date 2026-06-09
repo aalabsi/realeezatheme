@@ -1,0 +1,200 @@
+/* ===== PRODUCT COMPARISON COMPONENT ===== */
+
+.comparison-container {
+  @apply fixed top-0 left-0 w-full h-full z-50;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.comparison-modal {
+  @apply max-w-7xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden;
+  max-height: 90vh;
+  animation: slideInFromBottom 0.3s ease-out;
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.comparison-header {
+  @apply flex items-center justify-between p-6 border-b border-gray-200;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.comparison-title {
+  @apply text-xl font-bold flex items-center gap-3;
+}
+
+.comparison-close {
+  @apply w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors cursor-pointer;
+}
+
+.comparison-content {
+  @apply overflow-auto max-h-[70vh];
+}
+
+.comparison-table {
+  @apply w-full;
+}
+
+.comparison-row {
+  @apply flex border-b border-gray-100 hover:bg-gray-50 transition-colors;
+}
+
+.comparison-cell {
+  @apply flex-1 p-4 text-center border-r border-gray-100 last:border-r-0;
+  min-width: 200px;
+
+  &.header {
+    @apply bg-gray-100 font-semibold text-gray-800 py-3;
+  }
+
+  &.feature-name {
+    @apply text-left font-medium text-gray-700 bg-gray-50;
+  }
+}
+
+.comparison-product-card {
+  @apply flex flex-col items-center gap-3 p-4;
+}
+
+.comparison-product-image {
+  @apply w-24 h-24 rounded-lg object-cover shadow-md hover:shadow-lg transition-shadow;
+}
+
+.comparison-product-title {
+  @apply text-sm font-medium text-center leading-tight;
+}
+
+.comparison-product-price {
+  @apply text-lg font-bold text-primary;
+}
+
+.comparison-remove-btn {
+  @apply w-6 h-6 rounded-full bg-red-100 hover:bg-red-200 flex items-center justify-center text-red-600 hover:text-red-700 transition-colors cursor-pointer;
+}
+
+.comparison-feature-value {
+  @apply text-sm;
+
+  &.available {
+    @apply text-green-600 font-medium;
+  }
+
+  &.unavailable {
+    @apply text-red-400;
+  }
+
+  &.text {
+    @apply text-gray-700;
+  }
+}
+
+.comparison-empty {
+  @apply flex flex-col items-center justify-center py-16 text-gray-500;
+}
+
+.comparison-empty-icon {
+  @apply w-16 h-16 mb-4 text-gray-300;
+}
+
+.comparison-empty-title {
+  @apply text-xl font-medium mb-2;
+}
+
+.comparison-empty-text {
+  @apply text-center max-w-md;
+}
+
+.comparison-actions {
+  @apply flex gap-3 mt-6;
+}
+
+.comparison-add-more {
+  @apply px-6 py-3 bg-primary hover:bg-opacity-90 text-white rounded-lg font-medium transition-colors;
+}
+
+.comparison-clear-all {
+  @apply px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg font-medium transition-colors;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .comparison-modal {
+    @apply mx-4 rounded-xl;
+    max-height: 95vh;
+  }
+
+  .comparison-row {
+    @apply flex-col;
+  }
+
+  .comparison-cell {
+    @apply border-r-0 border-b border-gray-100;
+    min-width: auto;
+
+    &.header {
+      @apply bg-primary text-white;
+    }
+
+    &.feature-name {
+      @apply bg-gray-100 text-left pl-6;
+    }
+  }
+
+  .comparison-product-card {
+    @apply flex-row justify-between w-full p-3;
+  }
+
+  .comparison-product-image {
+    @apply w-16 h-16;
+  }
+
+  .comparison-product-title {
+    @apply text-left flex-1 ml-3;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .comparison-modal {
+    @apply bg-gray-900 text-white;
+  }
+
+  .comparison-header {
+    @apply border-gray-700;
+  }
+
+  .comparison-row {
+    @apply border-gray-700 hover:bg-gray-800;
+  }
+
+  .comparison-cell {
+    @apply border-gray-700;
+
+    &.header {
+      @apply bg-gray-800 text-gray-200;
+    }
+
+    &.feature-name {
+      @apply bg-gray-800 text-gray-300;
+    }
+  }
+
+  .comparison-empty {
+    @apply text-gray-400;
+  }
+
+  .comparison-empty-icon {
+    @apply text-gray-600;
+  }
+}

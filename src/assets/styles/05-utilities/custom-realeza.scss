@@ -1,0 +1,1713 @@
+/* ============================================================
+   REALEZA — Custom Theme Overrides
+   Organized: Variables → Global → Ads → Typography → Header
+             → Sub-nav → Buttons → Hero → Products → Wishlist
+             → PDP → Cart → Reviews → Footer → a11y → Motion → Responsive
+   ============================================================ */
+
+
+/* ── 01 VARIABLES ──────────────────────────────────────────── */
+:root {
+    --royal-emerald: #065F46;
+    --royal-gold: #D4AF37;
+    --royal-beige-light: #F9F8F6;
+    --royal-black: #0F0F0F;
+    --royal-white: #ffffff;
+    --font-main: 'Cinzel', 'Amiri', serif;
+    --realeza-ad-min-height: 46px;
+}
+
+
+/* ── 02 GLOBAL ──────────────────────────────────────────────── */
+body {
+    background-color: var(--royal-beige-light);
+    color: var(--royal-black);
+    font-family: var(--font-main);
+    -webkit-font-smoothing: antialiased;
+    scrollbar-color: var(--royal-gold) var(--royal-beige-light);
+}
+
+/* Inherit font into form elements */
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+    background: var(--royal-beige-light);
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+    background: var(--royal-gold);
+    border-radius: 999px;
+    border: 2px solid var(--royal-beige-light);
+}
+
+/* ── 03 ADVERTISEMENT BAR ───────────────────────────────────── */
+salla-advertisement {
+    position: relative;
+    display: block;
+    overflow: hidden;
+}
+
+salla-advertisement.realeza-rotating > .s-advertisement {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+salla-advertisement.realeza-rotating > .s-advertisement:not(.realeza-ad-active) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+salla-advertisement.realeza-rotating > .s-advertisement.realeza-ad-active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    z-index: 2 !important;
+}
+
+.s-advertisement-action {
+    display: none !important;
+}
+
+
+/* ── 04 TYPOGRAPHY ──────────────────────────────────────────── */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-main);
+    font-weight: 700;
+}
+
+h1,
+h4,
+h5,
+h6 {
+    color: var(--royal-black);
+}
+
+
+/* ── 05 HEADER & NAVIGATION ─────────────────────────────────── */
+.store-header .top-navbar {
+    display: none !important;
+}
+
+#mainnav {
+    background-color: var(--royal-white) !important;
+    border-bottom: 2px solid var(--royal-gold);
+    overflow: visible !important;
+}
+
+#mainnav .inner,
+#mainnav .inner>.container,
+#mainnav .inner>.container>.flex {
+    overflow: visible !important;
+}
+
+/* Keep the header shell flexible; desktop positioning is applied in the desktop media block. */
+#mainnav .inner>.container>.flex {
+    align-items: center;
+    gap: 12px;
+}
+
+#mainnav .realeza-icons-left>*,
+#mainnav .realeza-icons-right>* {
+    flex: 0 0 auto;
+}
+
+/* Logo / Brand */
+.navbar-brand {
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    z-index: 10;
+}
+
+.navbar-brand img {
+    max-height: 50px;
+}
+
+/* Brand name un-SR — show as Realeeza text under logo */
+.navbar-brand h1.sr-only {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    clip: auto !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    font-size: 1.5rem;
+    margin-top: 2px;
+    color: var(--royal-black) !important;
+    font-weight: 400;
+    font-family: 'Cinzel', serif !important;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+/* Header icon colours */
+.header-btn__icon {
+    color: var(--royal-black);
+    transition: color 0.3s ease;
+}
+
+.header-btn__icon:hover,
+.realeza-search-btn:hover .header-btn__icon {
+    color: var(--royal-gold);
+}
+
+/* Slot-fb: hide only inside #mainnav — do NOT apply globally */
+#mainnav slot[name="fb"],
+#mainnav slot-fb {
+    display: none !important;
+}
+
+.realeza-lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    color: var(--royal-black);
+    background: transparent;
+    border: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    margin: 0;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.realeza-lang-switcher:hover {
+    background: var(--royal-gold);
+    color: var(--royal-white);
+}
+
+
+/* ── 06 SUB-NAV BAR (Desktop only) ─────────────────────────── */
+.realeza-sub-header {
+    width: 100%;
+    background-color: var(--royal-beige-light);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    overflow: visible !important;
+    position: relative;
+    z-index: 200;
+}
+
+.realeza-sub-header.is-empty {
+    display: none !important;
+}
+
+.realeza-sub-header.hide {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.realeza-sub-inner {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    overflow: visible !important;
+}
+
+.realeza-mobile-tools {
+    display: flex !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1001;
+    background: var(--royal-black);
+    padding: 6px 15px;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--royal-gold);
+    height: 48px;
+    transform: translateY(0);
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Force visibility for icons inside the mobile tools bar */
+#mainnav .realeza-mobile-tools *,
+#mainnav .realeza-mobile-tools i,
+#mainnav .realeza-mobile-tools svg,
+#mainnav .realeza-mobile-tools .header-btn__icon,
+#mainnav .realeza-mobile-tools .s-header-search-btn,
+#mainnav .realeza-mobile-tools [data-element="search"],
+#mainnav .realeza-mobile-tools .realeza-lang-switcher,
+#mainnav .realeza-mobile-tools .realeza-search-btn,
+#mainnav .realeza-mobile-tools .s-header-account,
+#mainnav .realeza-mobile-tools .s-header-login,
+#mainnav .realeza-mobile-tools .s-header-user,
+#mainnav .realeza-mobile-tools button[aria-label="user-icon"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: var(--royal-gold) !important;
+    fill: var(--royal-gold) !important;
+    stroke: var(--royal-gold) !important;
+}
+
+#mainnav .realeza-mobile-tools .realeza-lang-switcher span {
+    color: var(--royal-gold) !important;
+}
+
+.realeza-mobile-tools .header-btn,
+.realeza-mobile-tools button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 4px !important;
+    margin: 0 !important;
+    min-width: 32px;
+    height: 100%;
+}
+
+/* Adjust logo and cart spacing in the main header */
+.realeza-mobile-brand-slot {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 0 10px;
+}
+
+.realeza-mobile-brand-slot .navbar-brand img {
+    max-height: 45px !important;
+    width: auto !important;
+}
+
+.realeza-icons-right {
+    display: flex !important;
+    align-items: center;
+    gap: 8px !important;
+}
+
+/* Fix Features block icons and centering on mobile */
+@media (max-width: 767px) {
+    .s-block--features > .grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+        padding: 15px !important;
+        background: var(--royal-white);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+        border-radius: 12px;
+    }
+
+    .s-block--features__item {
+        margin: 0 !important;
+        padding: 10px 5px !important;
+        border: none !important;
+    }
+
+    .s-block--features__item .feature-icon {
+        color: var(--royal-gold) !important;
+        font-size: 24px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .s-block--features__item h2 {
+        font-size: 11px !important;
+        white-space: nowrap;
+    }
+
+    /* Hero adjustments for smaller phones — keeping it left but compact */
+    .home-slider__content {
+        padding-bottom: 20px !important;
+    }
+}
+
+.s-block--features {
+    margin-top: 1.5rem;
+}
+
+.s-block--features > .grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 !important;
+    border: 1px solid rgba(212, 175, 55, 0.16);
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(249, 248, 246, 0.96), rgba(255, 251, 240, 0.94));
+    box-shadow: 0 10px 24px rgba(15, 15, 15, 0.04);
+    overflow: hidden;
+}
+
+.s-block--features__item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 74px;
+    padding: 14px 18px;
+    background: transparent !important;
+}
+
+.s-block--features__item:not(:last-child) {
+    border-inline-end: 1px solid rgba(15, 15, 15, 0.08);
+}
+
+.s-block--features__item .feature-icon {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--royal-gold);
+    font-size: 1.1rem;
+}
+
+.s-block--features__item h2,
+.s-block--features__item p {
+    margin: 0;
+}
+
+.s-block--features__item h2 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.s-block--features__item p {
+    font-size: 0.83rem;
+    color: rgba(15, 15, 15, 0.7);
+    line-height: 1.45;
+}
+
+@media (min-width: 1024px) {
+    #mainnav .inner>.container>.flex {
+        justify-content: center;
+        min-height: 96px;
+        position: relative;
+    }
+
+    #mainnav .realeza-icons-left,
+    #mainnav .realeza-icons-right {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex !important;
+        align-items: center;
+        gap: 12px;
+        z-index: 20;
+    }
+
+    #mainnav .realeza-icons-left {
+        inset-inline-start: 0;
+        justify-content: flex-start;
+        margin: 0 !important;
+    }
+
+    #mainnav .realeza-icons-right {
+        inset-inline-end: 0;
+        justify-content: flex-end;
+        margin: 0 !important;
+    }
+
+    #mainnav .navbar-brand {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .realeza-mobile-tools {
+        display: none !important;
+    }
+
+    .realeza-sub-inner[data-realeza-render-mode="rs"] {
+        height: 52px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100%;
+        gap: 48px !important;
+    }
+
+    .realeza-sub-inner .rs-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
+
+    .realeza-sub-inner .rs-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 100%;
+        padding: 12px 15px;
+        color: var(--royal-black) !important;
+        text-decoration: none !important;
+        font-weight: bold;
+        transition: color 0.3s ease;
+    }
+
+    .realeza-sub-inner .rs-link:hover {
+        color: var(--royal-gold) !important;
+    }
+
+    .realeza-sub-inner .rs-arrow {
+        font-size: 0.8em;
+        line-height: 1;
+    }
+
+    .realeza-sub-inner .rs-dd {
+        position: absolute;
+        top: 100% !important;
+        margin-top: 0 !important;
+        left: 50%;
+        transform: translateX(-50%);
+        display: none;
+        flex-direction: column;
+        min-width: 220px;
+        padding: 12px 0 !important;
+        background: var(--royal-white);
+        z-index: 999 !important;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08) !important;
+        border: 1px solid rgba(212, 175, 55, 0.2) !important;
+        border-radius: 12px !important;
+        text-align: center;
+        pointer-events: auto;
+    }
+
+    .realeza-sub-inner .rs-dd::before {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        bottom: 100%;
+        height: 12px;
+        background: transparent;
+    }
+
+    .realeza-sub-inner .rs-dd a {
+        display: block;
+        padding: 12px 18px;
+        color: var(--royal-black) !important;
+        text-decoration: none !important;
+        white-space: nowrap;
+        border-bottom: 1px solid #f0f0f0;
+        transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .realeza-sub-inner .rs-dd a:last-child {
+        border-bottom: none;
+    }
+
+    .realeza-sub-inner .rs-dd a:hover {
+        color: var(--royal-gold) !important;
+        background: var(--royal-beige-light);
+    }
+
+    .realeza-sub-inner .rs-item:hover > .rs-link,
+    .realeza-sub-inner .rs-item:focus-within > .rs-link {
+        color: var(--royal-gold) !important;
+    }
+
+    .realeza-sub-inner .rs-item:hover > .rs-dd,
+    .realeza-sub-inner .rs-item:focus-within > .rs-dd {
+        display: flex !important;
+    }
+
+}
+
+/* Mobile: hide entirely — native mobile nav handles it */
+@media (max-width: 1023px) {
+    /* Allow language and user icons to show in mobile side drawer/utils */
+    
+
+    #mainnav .navbar-brand {
+        position: absolute !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+    }
+
+    #mainnav .header-btn,
+    #mainnav .realeza-search-btn,
+    #mainnav salla-cart-summary {
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        width: auto !important;
+        height: auto !important;
+    }
+
+    .realeza-sub-header {
+        display: none !important;
+    }
+
+    .realeza-mobile-tools {
+        display: none !important;
+    }
+
+    #mainnav {
+        position: sticky;
+        top: 0;
+        z-index: 220;
+    }
+
+    #mainnav .inner > .container {
+        padding-inline: 12px;
+    }
+
+    #mainnav .realeza-icons-left,
+    #mainnav .realeza-icons-right {
+        display: none !important;
+    }
+
+    #mainnav .inner>.container>.flex > .flex.items-center:not(.justify-end),
+    #mainnav .inner>.container>.flex > .flex.items-center.justify-end,
+    #mainnav .realeza-mobile-brand-slot {
+        display: flex !important;
+        align-items: center;
+        min-width: 0;
+    }
+
+    #mainnav .inner>.container>.flex > .flex.items-center:not(.justify-end) {
+        flex: 1 1 0;
+        justify-content: flex-start;
+        gap: 4px;
+    }
+
+    #mainnav .realeza-mobile-brand-slot {
+        flex: 0 0 auto;
+        justify-content: center;
+    }
+
+    #mainnav .inner>.container>.flex > .flex.items-center.justify-end {
+        position: static;
+        inset: auto;
+        top: auto;
+        transform: none;
+        margin: 0 !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex: 1 1 0;
+        gap: 4px;
+    }
+
+    #mainnav .realeza-mobile-tools,
+    #mainnav salla-cart-summary .s-cart-summary-content {
+        display: none !important;
+    }
+
+    /* Restored language and user icons for side drawer use */
+
+    #mainnav .inner>.container>.flex > .flex.items-center:not(.justify-end) > .mburger,
+    #mainnav .inner>.container>.flex > .flex.items-center:not(.justify-end) > .header-btn,
+    #mainnav .inner>.container>.flex > .flex.items-center:not(.justify-end) > .realeza-search-btn,
+    #mainnav .inner>.container>.flex > .flex.items-center:not(.justify-end) > .s-header-search-btn,
+    #mainnav .inner>.container>.flex > .flex.items-center:not(.justify-end) > [data-element="search"],
+    #mainnav .inner>.container>.flex > .flex.items-center:not(.justify-end) > .s-header-search,
+    #mainnav .inner>.container>.flex > .flex.items-center.justify-end > .header-btn,
+    #mainnav .inner>.container>.flex > .flex.items-center.justify-end > salla-cart-summary {
+        width: 32px;
+        height: 32px;
+        min-height: 32px;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 50%;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    #mainnav .inner>.container>.flex > .flex.items-center:not(.justify-end) > .mburger {
+        margin: 0 !important;
+    }
+
+    #mainnav .inner>.container>.flex > .flex.items-center.justify-end > * {
+        flex: 0 0 auto;
+    }
+
+    #mainnav .inner>.container>.flex > .flex.items-center:not(.justify-end) > .header-btn .header-btn__icon,
+    #mainnav .inner>.container>.flex > .flex.items-center:not(.justify-end) > .mburger i,
+    #mainnav .inner>.container>.flex > .flex.items-center.justify-end > .header-btn .header-btn__icon,
+    #mainnav .inner>.container>.flex > .flex.items-center:not(.justify-end) > .s-header-search-btn .header-btn__icon,
+    #mainnav .inner>.container>.flex > .flex.items-center:not(.justify-end) > [data-element="search"] .header-btn__icon,
+    #mainnav .inner>.container>.flex > .flex.items-center:not(.justify-end) > .s-header-search .header-btn__icon,
+    #mainnav .inner>.container>.flex > .flex.items-center.justify-end salla-cart-summary i[slot="icon"] {
+        font-size: 18px !important;
+        line-height: 1;
+    }
+
+    #mainnav .inner>.container>.flex > .flex.items-center:not(.justify-end) > .realeza-search-btn svg {
+        width: 18px;
+        height: 18px;
+        stroke-width: 1.8;
+    }
+
+    #mainnav .inner>.container>.flex > .flex.items-center:not(.justify-end) > .mburger i {
+        color: var(--royal-black) !important;
+    }
+
+    #mainnav .realeza-mobile-brand-slot .navbar-brand {
+        position: static;
+        left: auto;
+        transform: none;
+        margin: 0;
+        align-items: center;
+        text-align: center;
+        line-height: 1.1;
+    }
+
+    #mainnav .realeza-mobile-brand-slot .navbar-brand img {
+        max-height: 28px;
+    }
+
+    #mainnav .realeza-mobile-brand-slot .navbar-brand h1.sr-only {
+        font-size: 0.84rem;
+        letter-spacing: 1.1px;
+        margin-top: 2px;
+    }
+
+    #mainnav #mobile-menu li.realeza-mobile-accordion-item,
+    #mainnav .mobile-menu li.realeza-mobile-accordion-item,
+    #mainnav .s-mobile-menu li.realeza-mobile-accordion-item {
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    #mainnav #mobile-menu li.realeza-mobile-accordion-item::before,
+    #mainnav #mobile-menu li.realeza-mobile-accordion-item::after,
+    #mainnav .mobile-menu li.realeza-mobile-accordion-item::before,
+    #mainnav .mobile-menu li.realeza-mobile-accordion-item::after,
+    #mainnav .s-mobile-menu li.realeza-mobile-accordion-item::before,
+    #mainnav .s-mobile-menu li.realeza-mobile-accordion-item::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    #mainnav #mobile-menu li.realeza-mobile-accordion-item > .realeza-mobile-accordion-trigger,
+    #mainnav .mobile-menu li.realeza-mobile-accordion-item > .realeza-mobile-accordion-trigger,
+    #mainnav .s-mobile-menu li.realeza-mobile-accordion-item > .realeza-mobile-accordion-trigger {
+        position: relative;
+        display: flex !important;
+        align-items: center;
+        width: 100%;
+        padding-inline-end: 28px !important;
+        color: var(--royal-black) !important;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    #mainnav #mobile-menu li.s-menu-item-has-children > .realeza-mobile-accordion-trigger::after,
+    #mainnav #mobile-menu li.realeza-mobile-accordion-item > .realeza-mobile-accordion-trigger::after,
+    #mainnav .mobile-menu li.s-menu-item-has-children > .realeza-mobile-accordion-trigger::after,
+    #mainnav .mobile-menu li.realeza-mobile-accordion-item > .realeza-mobile-accordion-trigger::after,
+    #mainnav .s-mobile-menu li.s-menu-item-has-children > .realeza-mobile-accordion-trigger::after,
+    #mainnav .s-mobile-menu li.realeza-mobile-accordion-item > .realeza-mobile-accordion-trigger::after {
+        content: "\203A";
+        position: absolute;
+        inset-inline-end: 0;
+        top: 50%;
+        font-size: 1rem;
+        line-height: 1;
+        color: rgba(15, 15, 15, 0.72);
+        transform: translateY(-50%);
+        transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    #mainnav #mobile-menu li.s-menu-item-has-children.is-open > .realeza-mobile-accordion-trigger::after,
+    #mainnav #mobile-menu li.realeza-mobile-accordion-item.is-open > .realeza-mobile-accordion-trigger::after,
+    #mainnav .mobile-menu li.s-menu-item-has-children.is-open > .realeza-mobile-accordion-trigger::after,
+    #mainnav .mobile-menu li.realeza-mobile-accordion-item.is-open > .realeza-mobile-accordion-trigger::after,
+    #mainnav .s-mobile-menu li.s-menu-item-has-children.is-open > .realeza-mobile-accordion-trigger::after,
+    #mainnav .s-mobile-menu li.realeza-mobile-accordion-item.is-open > .realeza-mobile-accordion-trigger::after {
+        color: var(--royal-gold);
+        transform: translateY(-50%) rotate(90deg);
+    }
+
+    #mainnav #mobile-menu .realeza-mobile-accordion-panel,
+    #mainnav .mobile-menu .realeza-mobile-accordion-panel,
+    #mainnav .s-mobile-menu .realeza-mobile-accordion-panel {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        padding-bottom: 0;
+        transition: max-height 0.32s ease, opacity 0.24s ease, padding-bottom 0.32s ease;
+    }
+
+    #mainnav #mobile-menu .realeza-mobile-accordion-item.is-open > .realeza-mobile-accordion-panel,
+    #mainnav .mobile-menu .realeza-mobile-accordion-item.is-open > .realeza-mobile-accordion-panel,
+    #mainnav .s-mobile-menu .realeza-mobile-accordion-item.is-open > .realeza-mobile-accordion-panel {
+        max-height: var(--realeza-accordion-height, 480px);
+        opacity: 1;
+        padding-bottom: 6px;
+    }
+
+    #mainnav #mobile-menu .realeza-mobile-accordion-panel > li > a,
+    #mainnav #mobile-menu .realeza-mobile-accordion-panel > li > button,
+    #mainnav .mobile-menu .realeza-mobile-accordion-panel > li > a,
+    #mainnav .mobile-menu .realeza-mobile-accordion-panel > li > button,
+    #mainnav .s-mobile-menu .realeza-mobile-accordion-panel > li > a,
+    #mainnav .s-mobile-menu .realeza-mobile-accordion-panel > li > button {
+        padding-inline-start: 15px !important;
+        font-size: 0.92rem !important;
+        font-weight: 500;
+        color: var(--royal-black) !important;
+    }
+
+    #mainnav .realeza-mobile-menu-utils {
+        display: grid;
+        gap: 12px;
+        margin-top: 10px;
+        padding: 12px 18px 16px;
+        border-top: 1px solid rgba(15, 15, 15, 0.08);
+    }
+
+    #mainnav .realeza-mobile-menu-utils > * {
+        width: 100%;
+    }
+
+    #mainnav .realeza-mobile-menu-utils .realeza-lang-switcher,
+    #mainnav .realeza-mobile-menu-utils .header-btn,
+    #mainnav .realeza-mobile-menu-utils .s-header-user,
+    #mainnav .realeza-mobile-menu-utils .s-header-account {
+        width: 100% !important;
+        min-height: 0;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        color: var(--royal-black) !important;
+    }
+
+    #mainnav .realeza-mobile-menu-utils .realeza-lang-switcher {
+        font-size: 0.88rem;
+        font-weight: 700;
+    }
+
+    #mainnav .realeza-mobile-menu-utils button.header-btn[data-realeza-mobile-label]::after,
+    #mainnav .realeza-mobile-menu-utils .s-header-user[data-realeza-mobile-label]::after,
+    #mainnav .realeza-mobile-menu-utils .s-header-account[data-realeza-mobile-label]::after {
+        content: attr(data-realeza-mobile-label);
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    /* 06b. Mobile features block optimization */
+    .s-block--features > .grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        background: var(--royal-white) !important;
+        border: 1px solid rgba(212, 175, 55, 0.2) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+        gap: 0px !important;
+        padding: 0px !important;
+        margin: 1.5rem 10px 0 !important;
+    }
+
+    .s-block--features__item {
+        flex-direction: column !important;
+        justify-content: center !important;
+        text-align: center !important;
+        padding: 15px 5px !important;
+        min-height: 85px !important;
+        border-inline-end: 1px solid rgba(212, 175, 55, 0.1) !important;
+    }
+
+    .s-block--features__item:last-child {
+        border-inline-end: none !important;
+    }
+
+    .s-block--features__item .feature-icon {
+        flex: 0 0 34px !important;
+        width: 34px !important;
+        height: 34px !important;
+        margin-bottom: 8px !important;
+        font-size: 1rem !important;
+        background: rgba(212, 175, 55, 0.08) !important;
+        color: var(--royal-gold) !important;
+        border-radius: 50%;
+    }
+
+    .s-block--features__item h2 {
+        font-size: 0.75rem !important;
+        font-weight: 700 !important;
+        color: var(--royal-black) !important;
+        white-space: normal !important;
+        line-height: 1.2 !important;
+    }
+
+    .s-block--features__item p {
+        display: none !important;
+    }
+
+    .s-block--hero-slider .swiper-slide {
+        min-height: 360px !important;
+    }
+
+    .s-block--hero-slider .swiper-slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(15, 15, 15, 0.35) !important;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .s-block--hero-slider .home-slider__content {
+        z-index: 2;
+        padding-bottom: 2.5rem !important;
+    }
+
+    .home-slider__content h1,
+    .home-slider__content h2,
+    .home-slider__content h3,
+    .s-block--hero-slider .home-slider__content h1,
+    .s-block--hero-slider .home-slider__content h2,
+    .s-block--hero-slider .home-slider__content h3,
+    .home-slider__content p,
+    .s-block--hero-slider .home-slider__content p {
+        text-shadow: none !important;
+    }
+
+    .home-slider .swiper-button-prev,
+    .home-slider .swiper-button-next,
+    .s-block--hero-slider .swiper-button-prev,
+    .s-block--hero-slider .swiper-button-next {
+        display: none !important;
+    }
+
+    .s-block--hero-slider .swiper-pagination {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        position: absolute;
+        inset-inline: 0;
+        bottom: 12px !important;
+        z-index: 3;
+    }
+
+    .s-block--hero-slider .swiper-pagination-bullet {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.45);
+        opacity: 1;
+    }
+
+    .s-block--hero-slider .swiper-pagination-bullet-active {
+        width: 18px;
+        background: var(--royal-gold);
+    }
+
+    #mainnav #mobile-menu .realeza-lang-switcher,
+    #mainnav #mobile-menu .s-header-user,
+    #mainnav #mobile-menu .s-header-account,
+    #mainnav #mobile-menu button[aria-label="user-icon"],
+    #mainnav .mobile-menu .realeza-lang-switcher,
+    #mainnav .mobile-menu .s-header-user,
+    #mainnav .mobile-menu .s-header-account,
+    #mainnav .mobile-menu button[aria-label="user-icon"],
+    #mainnav .s-mobile-menu .realeza-lang-switcher,
+    #mainnav .s-mobile-menu .s-header-user,
+    #mainnav .s-mobile-menu .s-header-account,
+    #mainnav .s-mobile-menu button[aria-label="user-icon"] {
+        display: inline-flex !important;
+        position: static !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    #mainnav .navbar-brand,
+    #mainnav .realeza-mobile-brand-slot .navbar-brand {
+        position: absolute !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        margin: 0 !important;
+    }
+
+    #mainnav .header-btn,
+    #mainnav .realeza-search-btn,
+    #mainnav salla-cart-summary {
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    .home-slider__content h1,
+    .home-slider__content h2,
+    .home-slider__content h3,
+    .s-block--hero-slider .home-slider__content h1,
+    .s-block--hero-slider .home-slider__content h2,
+    .s-block--hero-slider .home-slider__content h3,
+    .home-slider__content p,
+    .s-block--hero-slider .home-slider__content p {
+        text-shadow: none !important;
+    }
+
+    .btn--add-to-cart {
+        width: 100% !important;
+        margin-top: 10px;
+    }
+}
+
+
+/* ── 07 BUTTONS ─────────────────────────────────────────────── */
+.btn,
+.btn--primary,
+button.s-button-element,
+.s-button-wrap .btn {
+    background-color: var(--royal-emerald) !important;
+    color: var(--royal-white) !important;
+    border: 1px solid var(--royal-emerald) !important;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.btn:hover,
+.btn--primary:hover,
+button.s-button-element:hover,
+.s-button-wrap .btn:hover {
+    background-color: var(--royal-black) !important;
+    color: var(--royal-gold) !important;
+    border-color: var(--royal-black) !important;
+}
+
+.btn:disabled,
+.btn--disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #ccc !important;
+    color: #666 !important;
+    border-color: #ccc !important;
+}
+
+
+/* ── 08 HERO / SLIDER ───────────────────────────────────────── */
+/* Force hero titles to white and lock the hero content hard to the left */
+.home-slider__content h1,
+.home-slider__content h2,
+.home-slider__content h3,
+.s-block--hero-slider .home-slider__content h1,
+.s-block--hero-slider .home-slider__content h2,
+.s-block--hero-slider .home-slider__content h3 {
+    color: #ffffff !important;
+    font-family: var(--font-main);
+    font-size: 2.5rem;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8) !important;
+    text-align: left !important;
+    margin-inline-start: 0 !important;
+}
+
+.home-slider__content p,
+.s-block--hero-slider .home-slider__content p {
+    color: #f0f0f0 !important;
+    font-size: 1.2rem;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8) !important;
+    text-align: left !important;
+}
+
+/* Consolidated Hero Layout: Always Left */
+.home-slider__content,
+.s-block--hero-slider .home-slider__content {
+    position: absolute !important;
+    left: 5% !important;
+    right: auto !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: auto !important;
+    max-width: 600px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    padding: 0 20px !important;
+    z-index: 10 !important;
+}
+
+/* Ensure inner wrappers don't force centering */
+.home-slider__content > div,
+.s-block--hero-slider .home-slider__content > div {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    margin: 0 !important;
+}
+
+/* Remove global parallax overrides that strip Salla offsets — 
+   only neutralize horizontal drift if strictly requested. */
+
+@media (max-width: 767px) {
+    .home-slider__content h1,
+    .home-slider__content h2,
+    .home-slider__content h3,
+    .s-block--hero-slider .home-slider__content h1,
+    .s-block--hero-slider .home-slider__content h2,
+    .s-block--hero-slider .home-slider__content h3 {
+        font-size: 1.6rem !important;
+    }
+
+    /* Remove slider arrows on mobile for a cleaner look */
+    .home-slider .swiper-button-prev,
+    .home-slider .swiper-button-next,
+    .s-block--hero-slider .swiper-button-prev,
+    .s-block--hero-slider .swiper-button-next {
+        display: none !important;
+    }
+}
+
+/* Keep hero overlays light, but restore dimming on category and carousel backgrounds below. */
+.s-block--hero-slider .bg-dark::after,
+.s-block--hero-slider .bg-dark::before,
+.s-block--hero-slider .bg-dark>.absolute.inset-0:not(.bg-cover) {
+    opacity: 0 !important;
+    background: transparent !important;
+}
+
+.s-block--hero-slider .swiper-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 15, 15, 0.35) !important;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.s-block--hero-slider .home-slider__content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Other banners (non-hero) */
+.banner__title,
+.banner__description {
+    color: #ffffff !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6) !important;
+}
+
+.banner-entry.has-overlay {
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-entry.has-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 15, 15, 0.08) 18%, rgba(15, 15, 15, 0.76) 100%);
+    opacity: 1 !important;
+    pointer-events: none;
+}
+
+.banner-entry.has-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0));
+    pointer-events: none;
+}
+
+.banner-entry__text {
+    position: relative;
+    z-index: 2;
+}
+
+.banner-entry__text h3,
+.banner-entry__text p {
+    text-shadow: 0 10px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+.banner-entry__text p {
+    color: #ffffff !important;
+}
+
+/* (Empty block moved to main mobile section) */
+
+@keyframes realeza-image-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ── 09 PRODUCT CARDS & GRIDS ───────────────────────────────── */
+.slide--cat-entry,
+.swiper-slide .slide--cat-entry {
+    border: 1px solid var(--royal-gold) !important;
+    background-color: var(--royal-white) !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    padding: 20px !important;
+}
+
+.slide--cat-entry:hover {
+    transform: translateY(-5px) !important;
+    border-color: var(--royal-emerald) !important;
+}
+
+.slide--cat-entry .sicon {
+    color: var(--royal-gold) !important;
+    font-size: 35px !important;
+}
+
+.slide--cat-entry h3 {
+    font-weight: bold !important;
+}
+
+.s-product-card-entry h3,
+.product-entry h3,
+salla-product-card h3,
+.s-product-card h3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    line-height: 1.4;
+    min-height: 2.8em;
+}
+
+/* Salla product card body: lock the text area so cards align in one row */
+.s-product-card-content-main {
+    height: 85px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    overflow: hidden !important;
+}
+
+/* Clamp native Salla product titles to two lines */
+.s-product-card-content-title {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    margin-bottom: 5px !important;
+}
+
+.s-product-card-content-subtitle,
+.s-product-card-subtitle,
+.s-product-card__subtitle,
+.product-entry__subtitle {
+    min-height: 1.5em !important;
+    display: block !important;
+}
+
+.swiper-wrapper,
+.s-block--products-slider .container {
+    padding-top: 20px !important;
+}
+
+.s-product-card-entry,
+.product-entry,
+salla-product-card,
+.s-product-card {
+    background-color: var(--royal-white) !important;
+    border-radius: 8px !important;
+    border: 1px solid transparent !important;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    position: relative !important;
+}
+
+.s-product-card-entry:hover,
+.product-entry:hover,
+salla-product-card:hover,
+.s-product-card:hover {
+    transform: translateY(-10px) !important;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12) !important;
+    border-color: var(--royal-gold) !important;
+    z-index: 100 !important;
+}
+
+.s-product-card-image,
+.product-entry__image,
+.s-product-card__image {
+    overflow: hidden !important;
+    border-radius: 8px !important;
+}
+
+.s-product-card-image img,
+.product-entry__image img,
+salla-product-card img {
+    opacity: 1 !important;
+    filter: grayscale(0%) brightness(1) !important;
+    transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1), filter 0.5s ease !important;
+    animation: realeza-image-reveal 0.45s ease both;
+    will-change: transform;
+}
+
+.s-product-card-entry:hover .s-product-card-image img,
+.product-entry:hover .product-entry__image img,
+salla-product-card:hover img {
+    transform: scale(1.1) !important;
+    filter: brightness(1.08) grayscale(0%) !important;
+}
+
+/* Mini cart widget */
+salla-mini-checkout-widget {
+    overflow: hidden !important;
+    border-radius: 8px !important;
+    border: none !important;
+    background: none !important;
+    --color-primary: var(--royal-black) !important;
+    --color-text: var(--royal-black) !important;
+    position: relative !important;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3) !important;
+    transform: translateZ(0);
+    transition: all 0.3s ease !important;
+}
+
+salla-mini-checkout-widget::before {
+    content: "";
+    position: absolute !important;
+    inset: 0;
+    background: linear-gradient(45deg, var(--royal-gold), #F8E6B6, var(--royal-gold)) !important;
+    background-size: 200% auto !important;
+    z-index: -1 !important;
+}
+
+salla-mini-checkout-widget:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5) !important;
+}
+
+salla-mini-checkout-widget:hover::before {
+    background-position: right center !important;
+}
+
+
+/* ── 10 WISHLIST BUTTON ─────────────────────────────────────── */
+/* Target the salla-button host directly as the primary positioning and visibility anchor. */
+salla-button.s-product-card-wishlist-btn,
+.s-product-card-wishlist-btn {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    top: 12px !important;
+    left: 12px !important; /* Physical left to avoid colliding with badges */
+    right: auto !important; /* Force override for RTL logical start */
+    z-index: 20 !important;
+    width: 36px !important;
+    height: 36px !important;
+}
+
+/* Style the internal button inside the salla-button shadow DOM or light-DOM slot */
+salla-button.s-product-card-wishlist-btn button,
+.s-product-card-wishlist-btn button {
+    background: var(--royal-white) !important;
+    border: 1.5px solid var(--royal-gold) !important; /* Gold border for "Royal" touch */
+    border-radius: 50% !important;
+    width: 36px !important;
+    height: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+}
+
+/* Force the heart icon visibility regardless of class variations */
+salla-button.s-product-card-wishlist-btn i,
+salla-button.s-product-card-wishlist-btn svg,
+salla-button.s-product-card-wishlist-btn .sallact-icon,
+salla-button.s-product-card-wishlist-btn .s-button-btn content,
+.s-product-card-wishlist-btn i,
+.s-product-card-wishlist-btn svg,
+.s-product-card-wishlist-btn .sallact-icon {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: var(--royal-gold) !important;
+    fill: var(--royal-gold) !important;
+    font-size: 18px !important;
+}
+
+/* Ensure the web component container doesn't clip the heart or shadow */
+salla-button.s-product-card-wishlist-btn {
+    overflow: visible !important;
+}
+
+/* PDP wishlist (not inside a card grid) */
+.btn--wishlist {
+    position: relative !important;
+    top: auto !important;
+    inset-inline-end: auto !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.btn--wishlist i,
+.btn--wishlist svg {
+    color: var(--royal-gold) !important;
+    stroke: var(--royal-gold) !important;
+}
+
+
+/* ── 11 PRODUCT PAGE (PDP) ──────────────────────────────────── */
+salla-slider.details-slider,
+.product-gallery,
+.product-gallery-thumbs,
+.product-images-slider {
+    position: relative;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+salla-slider.details-slider .swiper-slide,
+.product-gallery .swiper-slide,
+.product-gallery-thumbs .swiper-slide,
+.product-images-slider .swiper-slide {
+    background: transparent !important;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    box-shadow: none !important;
+    overflow: hidden;
+}
+
+salla-slider.details-slider .swiper-slide img,
+.product-gallery .swiper-slide img,
+.product-gallery-thumbs .swiper-slide img,
+.product-images-slider .swiper-slide img {
+    background: transparent !important;
+}
+
+salla-slider.details-slider .swiper-slide-thumb-active,
+.product-gallery-thumbs .swiper-slide-thumb-active,
+.product-images-slider .swiper-slide-thumb-active {
+    border-color: var(--royal-gold) !important;
+}
+
+.product-details-wrapper h1,
+.product-description h1,
+.product-description h2,
+.product-description h4,
+.product-description h5,
+.product-description h6,
+.s-product-tabs h1,
+.s-product-tabs h2,
+.s-product-tabs h4,
+.s-product-tabs h5,
+.s-product-tabs h6,
+.s-product-detail-description h1,
+.s-product-detail-description h2,
+.s-product-detail-description h4,
+.s-product-detail-description h5,
+.s-product-detail-description h6,
+.product-details-wrapper h2,
+.product-details-wrapper h4,
+.product-details-wrapper h5,
+.product-details-wrapper h6,
+.product-details-wrapper .product-title,
+.product-details-wrapper .s-product-title,
+.product-details-wrapper .s-product-name {
+    color: var(--royal-black) !important;
+    font-family: var(--font-main) !important;
+    font-weight: 700;
+}
+
+.product-description h3,
+.s-product-tabs h3,
+.s-product-detail-description h3,
+.product-details-wrapper h3 {
+    font-family: var(--font-main) !important;
+    font-weight: 700;
+}
+
+.product-price,
+.s-product-price {
+    color: var(--royal-gold) !important;
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+}
+
+.btn--add-to-cart {
+    background: var(--royal-emerald) !important;
+    color: #fff !important;
+    border: none !important;
+}
+
+@media (min-width: 1024px) {
+    .btn--add-to-cart {
+        margin-inline-start: 12px;
+    }
+}
+
+/* (Empty block moved to main mobile section) */
+
+.btn--add-to-cart:hover {
+    background: linear-gradient(135deg, var(--royal-black), var(--royal-black)) !important;
+}
+
+.product-description,
+.s-product-tabs,
+.s-product-detail-description,
+.product-details-wrapper {
+    background: var(--royal-white);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    padding: 1.5rem;
+}
+
+.tax-label,
+.product-tax,
+.price-tax,
+.s-product-tax,
+.s-product-price-tax,
+.shipping-label,
+.shipping-note,
+.product-shipping,
+.s-product-shipping,
+.s-product-shipping-note {
+    display: none !important;
+}
+
+salla-slider.details-slider salla-button.btn--wishlist,
+.product-details-wrapper .btn--wishlist,
+.s-product-tabs .btn--wishlist {
+    position: absolute !important;
+    top: 12px !important;
+    inset-inline-start: 12px !important;
+    inset-inline-end: auto !important;
+    left: 12px !important;
+    right: auto !important;
+    z-index: 4;
+    background: rgba(255, 255, 255, 0.92) !important;
+    border: 1px solid rgba(212, 175, 55, 0.22) !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+}
+
+/* Collapse the outer PDP wishlist component so Salla's outline cannot stretch tall */
+salla-slider.details-slider salla-button.btn--wishlist.hydrated,
+.product-details-wrapper salla-button.btn--wishlist.hydrated,
+.s-product-tabs salla-button.btn--wishlist.hydrated {
+    height: 40px !important;
+    min-height: 40px !important;
+    display: block !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+/* Style the actual button inside the PDP wishlist web component */
+salla-slider.details-slider salla-button.btn--wishlist.hydrated button.s-button-element,
+.product-details-wrapper salla-button.btn--wishlist.hydrated button.s-button-element,
+.s-product-tabs salla-button.btn--wishlist.hydrated button.s-button-element {
+    height: 40px !important;
+    width: 40px !important;
+    border-radius: 50% !important;
+    border: 1px solid var(--royal-gold) !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Keep the heart glyph centered inside the PDP wishlist button */
+salla-slider.details-slider salla-button.btn--wishlist.hydrated button .s-button-text,
+.product-details-wrapper salla-button.btn--wishlist.hydrated button .s-button-text,
+.s-product-tabs salla-button.btn--wishlist.hydrated button .s-button-text {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ── 12 CART / CHECKOUT ─────────────────────────────────────── */
+.cart-item {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1rem 0;
+}
+
+.cart-summary__total {
+    font-weight: bold;
+    color: var(--royal-gold);
+}
+
+
+/* ── 13 REVIEWS / TESTIMONIALS ──────────────────────────────── */
+.s-reviews-testimonial {
+    text-align: center;
+}
+
+/* Luxury testimonial card body */
+.s-testimonial-card,
+.s-reviews-testimonial__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--royal-white) !important;
+    padding: 24px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(212, 175, 55, 0.15) !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04) !important;
+    position: relative !important;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.s-block--testimonials .s-reviews-container {
+    padding: 1.5rem;
+    border: 1px solid rgba(212, 175, 55, 0.16);
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(249, 248, 246, 0.92));
+}
+
+/* Luxury quote watermark */
+.s-reviews-testimonial__icon {
+    position: absolute !important;
+    top: 20px !important;
+    inset-inline-end: 20px !important;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.s-reviews-testimonial__icon svg {
+    fill: var(--royal-gold) !important;
+    opacity: 0.15 !important;
+    width: 45px !important;
+    height: 45px !important;
+}
+
+/* Fix avatar rings and force a clean circular crop */
+.s-testimonial-card .s-reviews-testimonial__avatar img,
+.s-testimonial-card .avatar img,
+.s-reviews-testimonial__avatar img {
+    border: 2px solid var(--royal-gold) !important;
+    border-radius: 50% !important;
+    width: 68px !important;
+    height: 68px !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+    padding: 3px !important;
+    background: var(--royal-white) !important;
+    outline: none !important;
+    box-shadow: none !important;
+    overflow: hidden;
+}
+
+/* Refine testimonial copy and reviewer name */
+.s-reviews-testimonial__text p {
+    color: var(--royal-black) !important;
+    font-size: 1.05rem !important;
+    line-height: 1.6 !important;
+    margin-top: 10px !important;
+}
+
+.s-reviews-testimonial__info h2 {
+    color: var(--royal-black) !important;
+}
+
+/* Keep rating stars in the brand gold */
+.s-rating-stars-btn-star svg path {
+    fill: var(--royal-gold) !important;
+}
+
+
+/* ── 14 FOOTER ──────────────────────────────────────────────── */
+.store-footer {
+    background-color: var(--royal-black) !important;
+    border-top: 2px solid var(--royal-gold);
+    color: var(--royal-white) !important;
+    padding-top: 2rem;
+}
+
+.store-footer a,
+.store-footer p,
+.store-footer .text-gray-400 {
+    color: var(--royal-white) !important;
+}
+
+.store-footer a:hover {
+    color: var(--royal-gold) !important;
+}
+
+.copyright-text p,
+.copyright-text a {
+    color: var(--royal-beige-light) !important;
+    opacity: 0.8;
+}
+
+
+/* ── 15 ACCESSIBILITY ───────────────────────────────────────── */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--royal-gold) !important;
+    outline-offset: 2px !important;
+}
+
+
+/* ── 16 MOTION (prefers-reduced-motion) ────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ── 17 RESPONSIVE (Mobile) ─────────────────────────────────── */
+/* All mobile-specific overrides should live here to avoid code fragmentation. */
+@media (max-width: 768px) {
+    .s-block--hero-slider .home-slider__content h2 {
+        font-size: 1.5rem !important;
+    }
+
+    .s-block--hero-slider .home-slider__content p {
+        font-size: 0.9rem !important;
+    }
+
+    .s-reviews-testimonial__inner {
+        padding: 1.25rem 1rem;
+    }
+}

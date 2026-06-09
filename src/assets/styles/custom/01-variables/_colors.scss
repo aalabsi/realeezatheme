@@ -1,0 +1,79 @@
+// Color variables - Royal theme
+// These variables extend the design tokens with semantic names
+
+// Primary colors
+$color-emerald: #065F46;
+$color-emerald-light: #0A7C5A;
+$color-emerald-dark: #054C35;
+
+// Secondary colors
+$color-gold: #D4AF37;
+$color-gold-light: #E8C766;
+$color-gold-dark: #B8941F;
+
+// Neutral colors
+$color-beige: #F9F8F6;
+$color-beige-light: #FFFFFF;
+$color-beige-dark: #F0EEE9;
+
+$color-black: #0F0F0F;
+$color-gray-dark: #2D3748;
+$color-gray: #4A5568;
+$color-gray-light: #CBD5E0;
+$color-gray-lighter: #E2E8F0;
+
+// Semantic color mappings
+$color-primary: $color-emerald;
+$color-primary-light: $color-emerald-light;
+$color-primary-dark: $color-emerald-dark;
+
+$color-secondary: $color-gold;
+$color-secondary-light: $color-gold-light;
+$color-secondary-dark: $color-gold-dark;
+
+$color-background: $color-beige;
+$color-background-light: $color-beige-light;
+$color-background-dark: $color-beige-dark;
+
+$color-text: $color-black;
+$color-text-light: $color-gray;
+$color-text-lighter: $color-gray-light;
+
+// State colors
+$color-success: #10B981;
+$color-warning: #F59E0B;
+$color-error: #EF4444;
+$color-info: #3B82F6;
+
+// Border colors
+$color-border: $color-gray-light;
+$color-border-light: $color-gray-lighter;
+
+// Shadow colors
+$shadow-color: rgba(0, 0, 0, 0.1);
+$shadow-color-dark: rgba(0, 0, 0, 0.2);
+$shadow-gold-color: rgba(212, 175, 55, 0.3);
+
+// Export CSS custom properties for runtime theming
+:root {
+  --color-primary: #{$color-primary};
+  --color-primary-light: #{$color-primary-light};
+  --color-primary-dark: #{$color-primary-dark};
+  
+  --color-secondary: #{$color-secondary};
+  --color-secondary-light: #{$color-secondary-light};
+  --color-secondary-dark: #{$color-secondary-dark};
+  
+  --color-background: #{$color-background};
+  --color-background-light: #{$color-background-light};
+  --color-background-dark: #{$color-background-dark};
+  
+  --color-text: #{$color-text};
+  --color-text-light: #{$color-text-light};
+  --color-text-lighter: #{$color-text-lighter};
+  
+  --color-success: #{$color-success};
+  --color-warning: #{$color-warning};
+  --color-error: #{$color-error};
+  --color-info: #{$color-info};
+}

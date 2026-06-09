@@ -18,7 +18,7 @@ module.exports = {
         'digital-files': asset('js/partials/digital-files.js'),
         checkout: [asset('js/cart.js'), asset('js/thankyou.js')],
         pages   : [asset('js/loyalty.js'), asset('js/brands.js'),],
-        product : [asset('js/product.js'), asset('js/products.js')],
+        product : [asset('js/product.js'), asset('js/products.js'), asset('js/comparison.js')],
         order   : asset('js/order.js'),
         testimonials   : asset('js/testimonials.js')
     },

@@ -1,0 +1,83 @@
+// Spacing variables - 8px base unit system
+
+// Base spacing unit (8px = 0.5rem)
+$spacing-unit: 0.5rem;
+
+// Spacing scale
+$spacing-0: 0;
+$spacing-px: 1px;
+$spacing-0_5: calc(#{$spacing-unit} * 0.5); // 4px
+$spacing-1: $spacing-unit;                  // 8px
+$spacing-1_5: calc(#{$spacing-unit} * 1.5); // 12px
+$spacing-2: calc(#{$spacing-unit} * 2);     // 16px
+$spacing-2_5: calc(#{$spacing-unit} * 2.5); // 20px
+$spacing-3: calc(#{$spacing-unit} * 3);     // 24px
+$spacing-3_5: calc(#{$spacing-unit} * 3.5); // 28px
+$spacing-4: calc(#{$spacing-unit} * 4);     // 32px
+$spacing-5: calc(#{$spacing-unit} * 5);     // 40px
+$spacing-6: calc(#{$spacing-unit} * 6);     // 48px
+$spacing-7: calc(#{$spacing-unit} * 7);     // 56px
+$spacing-8: calc(#{$spacing-unit} * 8);     // 64px
+$spacing-9: calc(#{$spacing-unit} * 9);     // 72px
+$spacing-10: calc(#{$spacing-unit} * 10);   // 80px
+$spacing-12: calc(#{$spacing-unit} * 12);   // 96px
+$spacing-14: calc(#{$spacing-unit} * 14);   // 112px
+$spacing-16: calc(#{$spacing-unit} * 16);   // 128px
+$spacing-20: calc(#{$spacing-unit} * 20);   // 160px
+$spacing-24: calc(#{$spacing-unit} * 24);   // 192px
+$spacing-28: calc(#{$spacing-unit} * 28);   // 224px
+$spacing-32: calc(#{$spacing-unit} * 32);   // 256px
+
+// Container max widths
+$container-sm: 640px;
+$container-md: 768px;
+$container-lg: 1024px;
+$container-xl: 1280px;
+$container-2xl: 1536px;
+
+// Breakpoints (aligned with Tailwind)
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-2xl: 1536px;
+
+// Gutters
+$gutter-base: $spacing-4;
+$gutter-sm: $spacing-2;
+$gutter-lg: $spacing-6;
+$gutter-xl: $spacing-8;
+
+// Border widths
+$border-width-0: 0;
+$border-width-1: 1px;
+$border-width-2: 2px;
+$border-width-4: 4px;
+$border-width-8: 8px;
+
+// Export CSS custom properties for runtime theming
+:root {
+  --spacing-unit: #{$spacing-unit};
+  --spacing-1: #{$spacing-1};
+  --spacing-2: #{$spacing-2};
+  --spacing-3: #{$spacing-3};
+  --spacing-4: #{$spacing-4};
+  --spacing-5: #{$spacing-5};
+  --spacing-6: #{$spacing-6};
+  --spacing-8: #{$spacing-8};
+  --spacing-10: #{$spacing-10};
+  --spacing-12: #{$spacing-12};
+  --spacing-16: #{$spacing-16};
+  
+  --container-sm: #{$container-sm};
+  --container-md: #{$container-md};
+  --container-lg: #{$container-lg};
+  --container-xl: #{$container-xl};
+  --container-2xl: #{$container-2xl};
+  
+  --breakpoint-sm: #{$breakpoint-sm};
+  --breakpoint-md: #{$breakpoint-md};
+  --breakpoint-lg: #{$breakpoint-lg};
+  --breakpoint-xl: #{$breakpoint-xl};
+  --breakpoint-2xl: #{$breakpoint-2xl};
+}

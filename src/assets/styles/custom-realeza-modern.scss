@@ -1,0 +1,32 @@
+/* ============================================================
+   REALEZA MODERN — Modular Custom Theme
+   Version: 1.0.0
+   Description: Modern, modular CSS for Realeeza store
+   ============================================================ */
+
+// Import modular components
+@import 'custom/01-variables/design-tokens';
+@import 'custom/01-variables/colors';
+@import 'custom/01-variables/typography';
+@import 'custom/01-variables/spacing';
+
+@import 'custom/02-theme/global';
+@import 'custom/02-theme/buttons';
+@import 'custom/02-theme/forms';
+@import 'custom/02-theme/animations';
+
+@import 'custom/03-components/header';
+@import 'custom/03-components/menu';
+@import 'custom/03-components/product-card';
+@import 'custom/03-components/cart';
+@import 'custom/03-components/footer';
+
+@import 'custom/04-utilities/helpers';
+@import 'custom/04-utilities/accessibility';
+@import 'custom/04-utilities/responsive';
+
+@import 'custom/05-layouts/grid';
+@import 'custom/05-layouts/containers';
+
+// Royal theme overrides (compatible with existing theme)
+@import 'custom/theme-overrides';
